@@ -1,0 +1,48 @@
+===== bootstrap: resources in state, real bucket settings, and a plan after apply
+data.aws_iam_policy_document.tls_only
+aws_s3_bucket.state
+aws_s3_bucket_policy.state
+aws_s3_bucket_public_access_block.state
+aws_s3_bucket_server_side_encryption_configuration.state
+aws_s3_bucket_versioning.state
+--- versioning
+{
+    "Status": "Enabled"
+}
+--- encryption
+{
+    "SSEAlgorithm": "AES256"
+}
+--- public access block
+{
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+}
+--- bucket policy
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DenyInsecureTransport",
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::antidotwale-tfstate-63d759/*",
+                "arn:aws:s3:::antidotwale-tfstate-63d759"
+            ],
+            "Condition": {
+                "Bool": {
+                    "aws:SecureTransport": "false"
+                }
+            }
+        }
+    ]
+}
+--- plan after apply
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
