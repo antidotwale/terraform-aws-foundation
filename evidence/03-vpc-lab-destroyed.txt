@@ -1,0 +1,6 @@
+===== state list after destroy
+(end of list)
+===== VPCs tagged Project=terraform-aws-foundation
+[]
+===== state file still in the bucket
+2026-12-20 11:24:46        181 terraform.tfstate
