@@ -1,0 +1,81 @@
+===== state list
+module.vpc.data.aws_availability_zones.available
+module.vpc.aws_default_security_group.this
+module.vpc.aws_internet_gateway.this
+module.vpc.aws_route_table.private
+module.vpc.aws_route_table.public
+module.vpc.aws_route_table_association.private[0]
+module.vpc.aws_route_table_association.private[1]
+module.vpc.aws_route_table_association.public[0]
+module.vpc.aws_route_table_association.public[1]
+module.vpc.aws_subnet.private[0]
+module.vpc.aws_subnet.private[1]
+module.vpc.aws_subnet.public[0]
+module.vpc.aws_subnet.public[1]
+module.vpc.aws_vpc.this
+===== subnets
+[
+    {
+        "Name": "foundation-lab-private-us-east-1b",
+        "Cidr": "10.20.11.0/24",
+        "AZ": "us-east-1b"
+    },
+    {
+        "Name": "foundation-lab-public-us-east-1a",
+        "Cidr": "10.20.0.0/24",
+        "AZ": "us-east-1a"
+    },
+    {
+        "Name": "foundation-lab-private-us-east-1a",
+        "Cidr": "10.20.10.0/24",
+        "AZ": "us-east-1a"
+    },
+    {
+        "Name": "foundation-lab-public-us-east-1b",
+        "Cidr": "10.20.1.0/24",
+        "AZ": "us-east-1b"
+    }
+]
+===== route tables
+[
+    {
+        "Name": "foundation-lab-private",
+        "Routes": [
+            [
+                "10.20.0.0/16",
+                "local"
+            ]
+        ]
+    },
+    {
+        "Name": "foundation-lab-public",
+        "Routes": [
+            [
+                "10.20.0.0/16",
+                "local"
+            ],
+            [
+                "0.0.0.0/0",
+                "igw-017e4a2acedc24bcc"
+            ]
+        ]
+    },
+    {
+        "Name": null,
+        "Routes": [
+            [
+                "10.20.0.0/16",
+                "local"
+            ]
+        ]
+    }
+]
+===== default security group rules
+[
+    {
+        "Ingress": [],
+        "Egress": []
+    }
+]
+===== plan after apply
+No changes. Your infrastructure matches the configuration.
